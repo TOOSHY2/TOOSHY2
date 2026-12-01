@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="1200" height="110" role="img" aria-label="Animated cyber horizon footer">
+  <defs>
+    <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="50%" stop-color="#0B1528"/>
+      <stop offset="100%" stop-color="#071E26"/>
+    </linearGradient>
+    <linearGradient id="w1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="w2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#14B8A6" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.25"/>
+    </linearGradient>
+    <style>
+      @keyframes waveShift1 {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(-35px); }
+      }
+      @keyframes waveShift2 {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(35px); }
+      }
+      .wave1 { animation: waveShift1 8s ease-in-out infinite; }
+      .wave2 { animation: waveShift2 10s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect width="1200" height="110" rx="14" fill="url(#fbg)" stroke="#1E3A5F" stroke-width="1"/>
+  <path class="wave1" d="M-40,72 C180,32 380,104 620,66 C860,28 1040,94 1260,58 L1260,120 L-40,120 Z" fill="url(#w1)"/>
+  <path class="wave2" d="M-40,84 C200,54 420,108 660,76 C900,44 1080,96 1260,72 L1260,120 L-40,120 Z" fill="url(#w2)"/>
+  <text x="600" y="44" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="13" font-weight="700" fill="#5EEAD4" letter-spacing="1.6">ALI HAYDER FAWZI (TOOSHY2)  ·  DEFENDING THROUGH EVIDENCE &amp; ENGINEERING</text>
+  <text x="600" y="68" text-anchor="middle" font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-size="12" fill="#CBD5E1">Baghdad, Iraq  ·  tooshyhayder2005@gmail.com  ·  Open to Remote &amp; International SOC Opportunities</text>
+</svg>

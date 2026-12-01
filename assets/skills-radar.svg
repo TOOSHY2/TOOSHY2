@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 255" width="1200" height="255" role="img" aria-labelledby="title desc">
+  <title id="title">Technical Proficiency Matrix — Ali Hayder Fawzi</title>
+  <desc id="desc">Visual skill matrix covering SOC Operations, SIEM &amp; Detection Engineering, Network &amp; NSM, Offensive Security (eJPT), and Cloud &amp; Automation.</desc>
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070E1C"/>
+      <stop offset="100%" stop-color="#0C172A"/>
+    </linearGradient>
+    <linearGradient id="barTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <linearGradient id="barCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="barEmerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="barAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="barViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <style>
+      @keyframes growBar {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      .bar {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: growBar 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+    </style>
+  </defs>
+
+  <!-- Left Panel: Defensive & Detection Engineering -->
+  <rect x="0" y="0" width="588" height="255" rx="14" fill="url(#cardBg)" stroke="#1E3A5F" stroke-width="1.2"/>
+  <text x="24" y="34" font-family="'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#2DD4BF" letter-spacing="1.6">BLUE TEAM · SOC &amp; DETECTION ENGINEERING</text>
+  <line x1="24" y1="46" x2="564" y2="46" stroke="#1E293B" stroke-width="1"/>
+
+  <g font-family="'Segoe UI', -apple-system, Roboto, sans-serif">
+    <!-- Row 1 -->
+    <text x="24" y="76" font-size="13.5" font-weight="600" fill="#F1F5F9">SOC Triage, Alert Correlation &amp; Incident Response</text>
+    <text x="564" y="76" text-anchor="end" font-family="'Cascadia Code', monospace" font-size="12" fill="#2DD4BF">95%</text>
+    <rect x="24" y="85" width="540" height="8" rx="4" fill="#152238"/>
+    <rect class="bar" x="24" y="85" width="513" height="8" rx="4" fill="url(#barTeal)"/>
+
+    <!-- Row 2 -->
+    <text x="24" y="124" font-size="13.5" font-weight="600" fill="#F1F5F9">SIEM Engineering (Splunk SPL / CIM · Wazuh · Sysmon)</text>
+    <text x="564" y="124" text-anchor="end" font-family="'Cascadia Code', monospace" font-size="12" fill="#38BDF8">92%</text>
+    <rect x="24" y="133" width="540" height="8" rx="4" fill="#152238"/>
+    <rect class="bar" x="24" y="133" width="497" height="8" rx="4" fill="url(#barCyan)"/>
+
+    <!-- Row 3 -->
+    <text x="24" y="172" font-size="13.5" font-weight="600" fill="#F1F5F9">Network Defense &amp; NSM (OPNsense · Zeek · Suricata · Wireshark)</text>
+    <text x="564" y="172" text-anchor="end" font-family="'Cascadia Code', monospace" font-size="12" fill="#34D399">88%</text>
+    <rect x="24" y="181" width="540" height="8" rx="4" fill="#152238"/>
+    <rect class="bar" x="24" y="181" width="475" height="8" rx="4" fill="url(#barEmerald)"/>
+
+    <!-- Row 4 -->
+    <text x="24" y="220" font-size="13.5" font-weight="600" fill="#F1F5F9">MITRE ATT&amp;CK Mapping, Threat Hunting &amp; Phishing Forensics</text>
+    <text x="564" y="220" text-anchor="end" font-family="'Cascadia Code', monospace" font-size="12" fill="#2DD4BF">94%</text>
+    <rect x="24" y="229" width="540" height="8" rx="4" fill="#152238"/>
+    <rect class="bar" x="24" y="229" width="508" height="8" rx="4" fill="url(#barTeal)"/>
+  </g>
+
+  <!-- Right Panel: Offensive, Cloud & Automation -->
+  <rect x="612" y="0" width="588" height="255" rx="14" fill="url(#cardBg)" stroke="#1E3A5F" stroke-width="1.2"/>
+  <text x="636" y="34" font-family="'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#38BDF8" letter-spacing="1.6">PURPLE TEAM · OFFENSIVE, CLOUD &amp; AUTOMATION</text>
+  <line x1="636" y1="46" x2="1176" y2="46" stroke="#1E293B" stroke-width="1"/>
+
+  <g font-family="'Segoe UI', -apple-system, Roboto, sans-serif">
+    <!-- Row 1 -->
+    <text x="636" y="76" font-size="13.5" font-weight="600" fill="#F1F5F9">Penetration Testing (eJPT · Nmap · Burp Suite · Metasploit)</text>
+    <text x="1176" y="76" text-anchor="end" font-family="'Cascadia Code', monospace" font-size="12" fill="#FBBF24">86%</text>
+    <rect x="636" y="85" width="540" height="8" rx="4" fill="#152238"/>
+    <rect class="bar" x="636" y="85" width="464" height="8" rx="4" fill="url(#barAmber)"/>
+
+    <!-- Row 2 -->
+    <text x="636" y="124" font-size="13.5" font-weight="600" fill="#F1F5F9">Security Automation (Python · PowerShell · Bash · C/C++)</text>
+    <text x="1176" y="124" text-anchor="end" font-family="'Cascadia Code', monospace" font-size="12" fill="#818CF8">88%</text>
+    <rect x="636" y="133" width="540" height="8" rx="4" fill="#152238"/>
+    <rect class="bar" x="636" y="133" width="475" height="8" rx="4" fill="url(#barViolet)"/>
+
+    <!-- Row 3 -->
+    <text x="636" y="172" font-size="13.5" font-weight="600" fill="#F1F5F9">Multi-Cloud Security (ICCA · AWS · Azure · GCP · IAM)</text>
+    <text x="1176" y="172" text-anchor="end" font-family="'Cascadia Code', monospace" font-size="12" fill="#38BDF8">82%</text>
+    <rect x="636" y="181" width="540" height="8" rx="4" fill="#152238"/>
+    <rect class="bar" x="636" y="181" width="443" height="8" rx="4" fill="url(#barCyan)"/>
+
+    <!-- Row 4 -->
+    <text x="636" y="220" font-size="13.5" font-weight="600" fill="#F1F5F9">Malware Static/Dynamic Analysis (Hashing · Sandbox · ANY.RUN)</text>
+    <text x="1176" y="220" text-anchor="end" font-family="'Cascadia Code', monospace" font-size="12" fill="#34D399">84%</text>
+    <rect x="636" y="229" width="540" height="8" rx="4" fill="#152238"/>
+    <rect class="bar" x="636" y="229" width="454" height="8" rx="4" fill="url(#barEmerald)"/>
+  </g>
+</svg>

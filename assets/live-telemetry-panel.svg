@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">Live Ashford-Grove-SOC Command Center — Auto-Synced via GitHub Actions</title>
+  <desc id="desc">Real-time GitHub telemetry for TOOSHY2/Ashford-Grove-SOC: 10/100 hand-executed scenarios, 90 live screenshots, 91 ATT&amp;CK pairs, and 14-day commit activity.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060C18"/>
+      <stop offset="100%" stop-color="#0B1628"/>
+    </linearGradient>
+    <linearGradient id="progGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="60%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.0"/>
+    </linearGradient>
+    <style>
+      @keyframes livePulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+      }
+      .live-blink { animation: livePulse 1.9s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Left Card: Live Flagship Repo Telemetry -->
+  <rect x="0" y="0" width="588" height="280" rx="14" fill="url(#bg)" stroke="#1E3A5F" stroke-width="1.3"/>
+  <circle class="live-blink" cx="26" cy="30" r="4.5" fill="#10B981"/>
+  <text x="40" y="34" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#5EEAD4" letter-spacing="1.5">LIVE REPOSITORY TELEMETRY · FLAGSHIP</text>
+  <rect x="444" y="17" width="124" height="24" rx="5" fill="#0B2A2C" stroke="#14B8A6" stroke-opacity="0.55"/>
+  <text x="506" y="33" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2DD4BF">AUTO-SYNC: 6H</text>
+
+  <text x="24" y="72" font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-size="22" font-weight="800" fill="#F8FAFC">TOOSHY2 / Ashford-Grove-SOC</text>
+  <text x="24" y="94" font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-size="12.5" fill="#94A3B8">100 Detection &amp; Investigation Scenarios · 10-VM Segmented Open-Source Lab</text>
+
+  <!-- 4 Mini Metric Boxes -->
+  <g transform="translate(24, 110)" font-family="'Segoe UI', -apple-system, Roboto, sans-serif">
+    <rect x="0" y="0" width="126" height="52" rx="8" fill="#0D1B30" stroke="#1E3A5F"/>
+    <text x="14" y="24" font-size="17" font-weight="800" fill="#2DD4BF">91 Pairs</text>
+    <text x="14" y="42" font-size="10.5" fill="#94A3B8">12/12 ATT&amp;CK</text>
+
+    <rect x="138" y="0" width="126" height="52" rx="8" fill="#0D1B30" stroke="#1E3A5F"/>
+    <text x="152" y="24" font-size="17" font-weight="800" fill="#38BDF8">90 PNGs</text>
+    <text x="152" y="42" font-size="10.5" fill="#94A3B8">Live Evidence</text>
+
+    <rect x="276" y="0" width="126" height="52" rx="8" fill="#0D1B30" stroke="#1E3A5F"/>
+    <text x="290" y="24" font-size="17" font-weight="800" fill="#34D399">26.3 MB</text>
+    <text x="290" y="42" font-size="10.5" fill="#94A3B8">Repo Footprint</text>
+
+    <rect x="414" y="0" width="126" height="52" rx="8" fill="#0D1B30" stroke="#1E3A5F"/>
+    <text x="428" y="24" font-size="17" font-weight="800" fill="#FBBF24">★ 4 · ⑂ 0</text>
+    <text x="428" y="42" font-size="10.5" fill="#94A3B8">Stars &amp; Forks</text>
+  </g>
+
+  <!-- Live Phase 2 Progress Bar -->
+  <text x="24" y="190" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#CBD5E1">PHASE 2 HAND-EXECUTED PROGRESS</text>
+  <text x="564" y="190" text-anchor="end" font-family="'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#2DD4BF">10 / 100 (10%)</text>
+  <rect x="24" y="199" width="512" height="11" rx="5.5" fill="#152238"/>
+  <rect x="24" y="199" width="51" height="11" rx="5.5" fill="url(#progGrad)"/>
+
+  <!-- Latest Commit Ticker -->
+  <rect x="24" y="224" width="540" height="40" rx="8" fill="#081220" stroke="#16324F"/>
+  <text x="36" y="241" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#38BDF8">LATEST COMMIT · 2026-12-01 18:52:01</text>
+  <text x="36" y="256" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#E2E8F0">chore(mitre): merge Phase 2 AGC-001..AGC-010 upgrad...</text>
+
+  <!-- Right Card: Live 14-Day Commit Activity Chart -->
+  <rect x="612" y="0" width="588" height="280" rx="14" fill="url(#bg)" stroke="#1E3A5F" stroke-width="1.3"/>
+  <text x="636" y="34" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#38BDF8" letter-spacing="1.5">LIVE 14-DAY COMMIT TELEMETRY (API)</text>
+  <text x="1176" y="34" text-anchor="end" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#2DD4BF">8 commits / 14d</text>
+  <line x1="636" y1="46" x2="1176" y2="46" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Subtle Horizontal Gridlines -->
+  <line x1="640" y1="128" x2="1168" y2="128" stroke="#16243A" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="640" y1="170" x2="1168" y2="170" stroke="#16243A" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="640" y1="212" x2="1168" y2="212" stroke="#1E3A5F" stroke-width="1.2"/>
+
+  <!-- Chart Bars, Area & Line -->
+  <polygon points="652,212 652,208 690,208 728,208 766,208 804,208 842,208 880,208 918,208 956,208 994,208 1032,208 1070,208 1108,184 1146,128 1146,212" fill="url(#areaGrad)"/>
+  <rect x="644" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="682" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="720" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="758" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="796" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="834" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="872" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="910" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="948" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="986" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="1024" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="1062" y="208" width="16" height="4" rx="3" fill="#1E293B" fill-opacity="0.55"/><rect x="1100" y="184" width="16" height="28" rx="3" fill="#2DD4BF" fill-opacity="0.28"/><rect x="1138" y="128" width="16" height="84" rx="3" fill="#2DD4BF" fill-opacity="0.28"/>
+  <polyline points="652,208 690,208 728,208 766,208 804,208 842,208 880,208 918,208 956,208 994,208 1032,208 1070,208 1108,184 1146,128" fill="none" stroke="#2DD4BF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1108" cy="184" r="3.4" fill="#5EEAD4" stroke="#06101D" stroke-width="1.2"/><circle cx="1146" cy="128" r="3.4" fill="#5EEAD4" stroke="#06101D" stroke-width="1.2"/>
+
+  <!-- Category Track Status Pills above chart -->
+  <g transform="translate(636, 62)" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5">
+    <rect x="0" y="0" width="172" height="36" rx="7" fill="#0A2825" stroke="#10B981" stroke-opacity="0.6"/>
+    <text x="12" y="15" fill="#6EE7B7" font-weight="700">01 · PHISHING</text>
+    <text x="12" y="29" fill="#CBD5E1">10 / 10 (100% DONE)</text>
+
+    <rect x="184" y="0" width="172" height="36" rx="7" fill="#0B1F38" stroke="#38BDF8" stroke-opacity="0.55"/>
+    <text x="196" y="15" fill="#7DD3FC" font-weight="700">02 · EXECUTION</text>
+    <text x="196" y="29" fill="#CBD5E1">NEXT UP (AGC-011)</text>
+
+    <rect x="368" y="0" width="172" height="36" rx="7" fill="#1C192E" stroke="#818CF8" stroke-opacity="0.55"/>
+    <text x="380" y="15" fill="#C7D2FE" font-weight="700">PHASE 1 BASELINE</text>
+    <text x="380" y="29" fill="#CBD5E1">100 / 100 VERIFIED</text>
+  </g>
+
+  <!-- Sync Footer -->
+  <text x="640" y="238" font-family="'Cascadia Code', Consolas, monospace" font-size="10" fill="#64748B">T-13d</text>
+  <text x="904" y="238" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="10" fill="#64748B">T-7d</text>
+  <text x="1166" y="238" text-anchor="end" font-family="'Cascadia Code', Consolas, monospace" font-size="10" fill="#5EEAD4">TODAY</text>
+
+  <text x="636" y="264" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#64748B">SOURCE: api.github.com/repos/TOOSHY2/Ashford-Grove-SOC</text>
+  <text x="1176" y="264" text-anchor="end" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#5EEAD4">LAST SYNCED: 2026-12-01 19:28 UTC</text>
+</svg>

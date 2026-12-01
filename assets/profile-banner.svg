@@ -1,121 +1,178 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="title desc">
   <title id="title">Ali Hayder Fawzi (TOOSHY2) — SOC Analyst &amp; Detection Engineer</title>
-  <desc id="desc">Cybersecurity Engineering student, eJPT, ICCA, Splunk Search Expert, Top 1% TryHackMe, #5 LetsDefend Iraq, author of Ashford-Grove-SOC (100 MITRE ATT&amp;CK scenarios).</desc>
+  <desc id="desc">Animated cyber-defense hero banner for Ali Hayder Fawzi (TOOSHY2): SOC Analyst, Detection Engineer, eJPT, ICCA, Splunk Search Expert, Top 1% TryHackMe, #5 LetsDefend Iraq, author of Ashford-Grove-SOC.</desc>
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070D19"/>
-      <stop offset="55%" stop-color="#0B1220"/>
-      <stop offset="100%" stop-color="#0A1F26"/>
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="50%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#071E26"/>
     </linearGradient>
-    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="neonBar" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#0F766E" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#14B8A6" stop-opacity="0.9"/>
-      <stop offset="70%" stop-color="#2DD4BF" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#14B8A6"/>
+      <stop offset="55%" stop-color="#2DD4BF"/>
+      <stop offset="82%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="72%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#99F6E4"/>
     </linearGradient>
     <linearGradient id="scan" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.10"/>
+      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
     </linearGradient>
-    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.45"/>
-    </pattern>
-    <radialGradient id="glow" cx="84%" cy="35%" r="36%">
-      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    <radialGradient id="glowRight" cx="85%" cy="32%" r="40%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#0EA5E9" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0B1324" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glowLeft" cx="12%" cy="85%" r="30%">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.65" stroke-opacity="0.45"/>
+    </pattern>
     <style>
-      @keyframes pulseDot {
+      @keyframes pulseCore {
         0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.35; transform: scale(0.85); }
+        50% { opacity: 0.45; transform: scale(0.84); }
       }
-      @keyframes scanSweep {
+      @keyframes radarRing {
+        0% { transform: scale(0.75); opacity: 0.85; }
+        100% { transform: scale(2.35); opacity: 0; }
+      }
+      @keyframes scanMove {
         0% { transform: translateY(-60px); }
-        100% { transform: translateY(320px); }
+        100% { transform: translateY(340px); }
       }
-      .live-dot {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: pulseDot 2.2s ease-in-out infinite;
+      @keyframes blinkCursor {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
       }
-      .scanline {
-        animation: scanSweep 6s linear infinite;
+      @keyframes packetFlow1 {
+        0% { cx: 812; opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { cx: 944; opacity: 0; }
       }
+      @keyframes packetFlow2 {
+        0% { cx: 992; opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { cx: 1116; opacity: 0; }
+      }
+      .pulse-core { transform-box: fill-box; transform-origin: center; animation: pulseCore 2s ease-in-out infinite; }
+      .radar-ring { transform-box: fill-box; transform-origin: center; animation: radarRing 2.2s ease-out infinite; }
+      .scanline { animation: scanMove 6.5s linear infinite; }
+      .cursor { animation: blinkCursor 1.05s step-end infinite; }
+      .pkt1 { animation: packetFlow1 2.4s linear infinite; }
+      .pkt2 { animation: packetFlow2 2.4s linear 1.1s infinite; }
     </style>
   </defs>
 
-  <!-- Base background -->
-  <rect width="1200" height="300" rx="14" fill="url(#bg)"/>
-  <rect width="1200" height="300" rx="14" fill="url(#grid)"/>
-  <rect width="1200" height="300" rx="14" fill="url(#glow)"/>
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glowRight)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glowLeft)"/>
+  <rect class="scanline" x="0" y="0" width="1200" height="46" fill="url(#scan)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="15" fill="none" stroke="#1E3A5F" stroke-width="1.3"/>
 
-  <!-- Animated scanline -->
-  <rect class="scanline" x="0" y="0" width="1200" height="44" fill="url(#scan)"/>
-
-  <!-- Outer subtle frame -->
-  <rect x="1" y="1" width="1198" height="298" rx="13" fill="none" stroke="#1E3A4C" stroke-width="1.2"/>
-
-  <!-- Top telemetry header -->
+  <!-- Top Telemetry Bar -->
   <g font-family="'Cascadia Code', Consolas, 'JetBrains Mono', Menlo, monospace">
-    <circle class="live-dot" cx="50" cy="46" r="5" fill="#2DD4BF"/>
-    <circle cx="50" cy="46" r="9" fill="none" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.2"/>
-    <text x="68" y="50" font-size="12" letter-spacing="2.2" fill="#5EEAD4">SOC TELEMETRY ACTIVE  ·  TOOSHY2  ·  BAGHDAD, IQ</text>
+    <circle class="radar-ring" cx="48" cy="42" r="6" fill="none" stroke="#10B981" stroke-width="1.4"/>
+    <circle class="pulse-core" cx="48" cy="42" r="4.5" fill="#10B981"/>
+    <text x="68" y="46" font-size="11.8" font-weight="600" letter-spacing="2.1" fill="#5EEAD4">LIVE SOC PROFILE  ·  TOOSHY2  ·  BAGHDAD, IRAQ</text>
   </g>
 
-  <!-- Top right status pill -->
-  <g transform="translate(948, 30)">
-    <rect width="208" height="30" rx="6" fill="#0F292E" stroke="#14B8A6" stroke-opacity="0.55" stroke-width="1"/>
-    <text x="104" y="19.5" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="600" fill="#5EEAD4" letter-spacing="1.1">OPEN TO SOC ROLES</text>
+  <!-- Status Badge Top Right -->
+  <g transform="translate(920, 25)">
+    <rect width="236" height="30" rx="7" fill="#0A272D" stroke="#2DD4BF" stroke-opacity="0.6" stroke-width="1"/>
+    <circle class="pulse-core" cx="18" cy="15" r="3.5" fill="#2DD4BF"/>
+    <text x="126" y="19.5" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11" font-weight="700" fill="#99F6E4" letter-spacing="1.2">OPEN TO SOC / BLUE TEAM</text>
   </g>
 
-  <!-- Main Name & Role -->
-  <text x="46" y="118" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="44" font-weight="800" fill="#F8FAFC" letter-spacing="-0.6">Ali Hayder Fawzi</text>
-  <text x="48" y="152" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="18.5" font-weight="500" fill="#94A3B8">
-    SOC Analyst &amp; Detection Engineer  <tspan fill="#2DD4BF">·</tspan>  Purple-Minded Blue Teamer
+  <!-- Identity Title -->
+  <text x="44" y="116" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="46" font-weight="800" fill="url(#nameGrad)" letter-spacing="-0.8">Ali Hayder Fawzi</text>
+  <text x="46" y="150" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="18.5" font-weight="600" fill="#CBD5E1">
+    SOC Analyst <tspan fill="#2DD4BF">&amp;</tspan> Detection Engineer  <tspan fill="#38BDF8">·</tspan>  <tspan fill="#94A3B8">Cybersecurity Engineering</tspan>
+  </text>
+  <text x="46" y="180" font-family="'Cascadia Code', Consolas, monospace" font-size="12.5" fill="#7DD3FC" letter-spacing="0.4">
+    eJPT  ·  ICCA  ·  Splunk Search Expert &amp; KM  ·  LetsDefend SOC  ·  Wazuh  ·  OPNsense  ·  Sysmon
   </text>
 
-  <!-- Cert & Stack Subline -->
-  <text x="48" y="183" font-family="'Cascadia Code', Consolas, monospace" font-size="13" fill="#CBD5E1" letter-spacing="0.4">
-    eJPT  ·  ICCA  ·  Splunk Knowledge Manager  ·  LetsDefend SOC  ·  Wazuh  ·  Sysmon  ·  OPNsense
-  </text>
+  <!-- Glowing Divider -->
+  <rect x="44" y="200" width="690" height="2.2" fill="url(#neonBar)"/>
 
-  <!-- Accent divider -->
-  <rect x="46" y="204" width="700" height="2" fill="url(#accentLine)"/>
+  <!-- Animated Mini SOC Network HUD (Right Panel) -->
+  <g transform="translate(768, 72)">
+    <rect width="388" height="142" rx="12" fill="#08111F" stroke="#1E3A5F" stroke-width="1.2"/>
+    <rect x="0" y="0" width="388" height="28" rx="12" fill="#0D1B2E"/>
+    <rect x="0" y="16" width="388" height="12" fill="#0D1B2E"/>
+    <circle cx="16" cy="14" r="4" fill="#EF4444" opacity="0.85"/>
+    <circle cx="30" cy="14" r="4" fill="#F59E0B" opacity="0.85"/>
+    <circle cx="44" cy="14" r="4" fill="#10B981" opacity="0.85"/>
+    <text x="60" y="18" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#94A3B8" letter-spacing="0.8">soc-console@ashford-grove:~$</text>
 
-  <!-- Bottom 4 KPI cards -->
-  <g transform="translate(46, 222)" font-family="'Segoe UI', -apple-system, Roboto, sans-serif">
-    <!-- KPI 1 -->
-    <rect x="0" y="0" width="265" height="54" rx="8" fill="#0D1929" stroke="#1E3A4C" stroke-width="1"/>
-    <text x="16" y="24" font-size="18" font-weight="700" fill="#2DD4BF">100 ATT&amp;CK Cases</text>
-    <text x="16" y="42" font-size="11.5" fill="#94A3B8">Ashford-Grove-SOC · 91 pairs · 12/12 tactics</text>
+    <!-- Segmented flow nodes -->
+    <line x1="68" y1="64" x2="180" y2="64" stroke="#1E3A5F" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="210" y1="64" x2="320" y2="64" stroke="#1E3A5F" stroke-width="2" stroke-dasharray="4 3"/>
 
-    <!-- KPI 2 -->
-    <rect x="281" y="0" width="265" height="54" rx="8" fill="#0D1929" stroke="#1E3A4C" stroke-width="1"/>
-    <text x="297" y="24" font-size="18" font-weight="700" fill="#2DD4BF">Top 1% Globally</text>
-    <text x="297" y="42" font-size="11.5" fill="#94A3B8">TryHackMe · Top 40 Iraq · 280+ Labs Solved</text>
+    <!-- EXT Node -->
+    <rect x="18" y="44" width="64" height="40" rx="7" fill="#2A0F18" stroke="#F43F5E" stroke-width="1"/>
+    <text x="50" y="61" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#FDA4AF">EXT-SIM</text>
+    <text x="50" y="75" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="8.5" fill="#94A3B8">.40.10</text>
 
-    <!-- KPI 3 -->
-    <rect x="562" y="0" width="265" height="54" rx="8" fill="#0D1929" stroke="#1E3A4C" stroke-width="1"/>
-    <text x="578" y="24" font-size="18" font-weight="700" fill="#2DD4BF">#5 in Iraq</text>
-    <text x="578" y="42" font-size="11.5" fill="#94A3B8">LetsDefend · SOC Analyst Learning Path</text>
+    <!-- FW Node -->
+    <rect x="156" y="44" width="76" height="40" rx="7" fill="#1E1B0E" stroke="#F59E0B" stroke-width="1"/>
+    <text x="194" y="61" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#FCD34D">OPNsense</text>
+    <text x="194" y="75" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="8.5" fill="#94A3B8">4 ZONES</text>
 
-    <!-- KPI 4 -->
-    <rect x="843" y="0" width="265" height="54" rx="8" fill="#0D1929" stroke="#1E3A4C" stroke-width="1"/>
-    <text x="859" y="24" font-size="18" font-weight="700" fill="#2DD4BF">6 Certifications</text>
-    <text x="859" y="42" font-size="11.5" fill="#94A3B8">eJPT · ICCA · Splunk · Google · UMich</text>
-  </g>
+    <!-- SOC Node -->
+    <rect x="302" y="44" width="68" height="40" rx="7" fill="#0B2A2C" stroke="#2DD4BF" stroke-width="1"/>
+    <text x="336" y="61" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#5EEAD4">SOC-SIEM</text>
+    <text x="336" y="75" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="8.5" fill="#94A3B8">WAZUH</text>
 
-  <!-- Decorative right-side MITRE node motif -->
-  <g transform="translate(880, 74)" opacity="0.9">
-    <rect x="0" y="0" width="276" height="122" rx="10" fill="#0A1624" stroke="#164E63" stroke-width="1"/>
-    <text x="16" y="24" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#5EEAD4" letter-spacing="1.2">FLAGSHIP TELEMETRY SNAPSHOT</text>
-    <line x1="16" y1="33" x2="260" y2="33" stroke="#1E3A4C" stroke-width="1"/>
-    <g font-family="'Cascadia Code', Consolas, monospace" font-size="11.5">
-      <text x="16" y="54" fill="#94A3B8">lab_topology</text><text x="148" y="54" fill="#E2E8F0">10 VMs · 4 Zones</text>
-      <text x="16" y="74" fill="#94A3B8">siem_stack</text><text x="148" y="74" fill="#E2E8F0">Wazuh · Splunk</text>
-      <text x="16" y="94" fill="#94A3B8">live_evidence</text><text x="148" y="94" fill="#2DD4BF">90 Screenshots</text>
-      <text x="16" y="112" fill="#94A3B8">phishing_track</text><text x="148" y="112" fill="#2DD4BF">10 / 10 (100%)</text>
+    <!-- Terminal output lines -->
+    <g font-family="'Cascadia Code', Consolas, monospace" font-size="10.8">
+      <text x="18" y="106" fill="#64748B">$ status --portfolio ashford-grove-soc</text>
+      <text x="18" y="126" fill="#2DD4BF">[OK] 100 cases · 91 ATT&amp;CK pairs · 90 live proofs</text>
+      <rect class="cursor" x="356" y="116" width="7" height="12" fill="#2DD4BF"/>
     </g>
+  </g>
+
+  <!-- Animated packets travelling across the HUD links (global coordinates matching HUD) -->
+  <circle class="pkt1" cx="812" cy="136" r="3.5" fill="#F43F5E"/>
+  <circle class="pkt2" cx="992" cy="136" r="3.5" fill="#2DD4BF"/>
+
+  <!-- Bottom 4 Sleek KPI Cards -->
+  <g transform="translate(44, 232)" font-family="'Segoe UI', -apple-system, Roboto, sans-serif">
+    <!-- Card 1 -->
+    <rect x="0" y="0" width="268" height="62" rx="10" fill="#0B1628" stroke="#1E3A5F" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="62" rx="2" fill="#2DD4BF"/>
+    <text x="18" y="27" font-size="19" font-weight="800" fill="#2DD4BF">100 ATT&amp;CK Cases</text>
+    <text x="18" y="47" font-size="11.5" fill="#94A3B8">Ashford-Grove-SOC · 12/12 Tactics</text>
+
+    <!-- Card 2 -->
+    <rect x="281" y="0" width="268" height="62" rx="10" fill="#0B1628" stroke="#1E3A5F" stroke-width="1"/>
+    <rect x="281" y="0" width="4" height="62" rx="2" fill="#38BDF8"/>
+    <text x="299" y="27" font-size="19" font-weight="800" fill="#38BDF8">Top 1% Globally</text>
+    <text x="299" y="47" font-size="11.5" fill="#94A3B8">TryHackMe · Top 40 IQ · 280+ Labs</text>
+
+    <!-- Card 3 -->
+    <rect x="562" y="0" width="268" height="62" rx="10" fill="#0B1628" stroke="#1E3A5F" stroke-width="1"/>
+    <rect x="562" y="0" width="4" height="62" rx="2" fill="#10B981"/>
+    <text x="580" y="27" font-size="19" font-weight="800" fill="#10B981">#5 in Iraq</text>
+    <text x="580" y="47" font-size="11.5" fill="#94A3B8">LetsDefend · SOC Analyst Path</text>
+
+    <!-- Card 4 -->
+    <rect x="843" y="0" width="269" height="62" rx="10" fill="#0B1628" stroke="#1E3A5F" stroke-width="1"/>
+    <rect x="843" y="0" width="4" height="62" rx="2" fill="#F59E0B"/>
+    <text x="861" y="27" font-size="19" font-weight="800" fill="#FBBF24">6 Certifications</text>
+    <text x="861" y="47" font-size="11.5" fill="#94A3B8">eJPT · ICCA · Splunk · Google · UMich</text>
   </g>
 </svg>
