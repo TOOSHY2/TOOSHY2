@@ -96,18 +96,8 @@ eJPT-backed Red+Blue execution from isolated Kali (`EXT-ATTACKER-SIM`) across a 
 
 ---
 
-## 🖥️ Infrastructure &amp; Detection Engineering
 
-<p align="center">
-  <a href="https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/VMS/README.md">
-    <img src="assets/lab-hardware-hud.svg" alt="10-VM VirtualBox Lab Hardware Allocation &amp; Wazuh Tier-3 Detection Stack" width="100%">
-  </a>
-</p>
 
-<p align="center">
-  <a href="https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/VMS/README.md"><kbd>&nbsp;🖥️ 10-VM Lab Blueprint (VMS/) ↗&nbsp;</kbd></a>&nbsp;&nbsp;
-  <a href="https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/docs/05-wazuh-soc-dashboard-and-rules.md"><kbd>&nbsp;📊 Wazuh Dashboard &amp; Rules ↗&nbsp;</kbd></a>
-</p>
 
 ## 🎓 Skills &amp; Certifications
 
