@@ -109,63 +109,6 @@ eJPT-backed Red+Blue execution from isolated Kali (`EXT-ATTACKER-SIM`) across a 
   <a href="https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/docs/05-wazuh-soc-dashboard-and-rules.md"><kbd>&nbsp;📊 Wazuh Dashboard &amp; Rules ↗&nbsp;</kbd></a>
 </p>
 
----
-
-## 🛡️ Featured Cases — Ashford-Grove-SOC
-
-| Case | Investigation Highlight | Verdict | Report |
-|:---|:---|:---:|:---|
-| **`AGC-014`** | **Temp Dropper (`T1204.002` · `T1036.003`)** — Unsigned C# C2 beacon vs. renamed `whoami.exe` + AppLocker gap | **Critical** | [View ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-014-executable-from-temp/README.md) |
-| **`AGC-013`** | **Encoded PowerShell (`T1059.001` · `T1027.010`)** — `-enco` bypass Rule `100123` + live Base64 auto-decoder | **Critical** | [View ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-013-encoded-powershell/README.md) |
-| **`AGC-010`** | **Phishing Triage Finale (`01-Phishing 10/10`)** — Offline Python EML CLI + Sysmon Zero-Click proof | **High** | [View ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/01-phishing/AGC-010-user-reported-triage/README.md) |
-| **`AGC-077`** | **Full Attack Chain** — Initial credential harvest through ransomware containment &amp; L1→L2 escalation | **Critical** | [View ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/13-full-attack-chain/AGC-077-full-chain-credential-to-ransomware/README.md) |
-| **`ATT&CK`** | **Master Coverage Heatmap** — `91` technique–tactic pairs across `12/12` enterprise tactics | `v4.5` | [JSON ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/attack-navigator-layer.json) |
-
-<details>
-<summary><b>🗺️ 4-Zone Lab Topology &amp; Custom Blue Team Tools</b></summary>
-
-<br>
-
-```mermaid
-flowchart LR
-    subgraph EXT["EXT-SIM · 10.10.40.0/24"]
-        ATK["Kali 2026.2 · .40.10"]
-    end
-    FW["OPNsense-FW 26.7<br/>Default-Deny · 5 NICs"]
-    subgraph LAN["LAN · 10.10.10.0/24"]
-        DC["AD-DC-01 · COMPROMISED-01 · MGMT"]
-    end
-    subgraph DMZ["DMZ · 10.10.20.0/24"]
-        WEB["DMZ-LINUX-01 · .20.10"]
-    end
-    subgraph SOC["SOC · 10.10.30.0/24"]
-        WZ["WAZUH-SIEM · SECURITY-ONION"]
-    end
-    ATK <==>|"P14-RuleA"| FW
-    FW --- LAN
-    FW -->|"SSH 22"| DMZ
-    FW -. "Telemetry" .-> SOC
-
-    classDef ext fill:#2A0F18,stroke:#F43F5E,color:#FFE4E6
-    classDef fw fill:#1E1B0E,stroke:#F59E0B,color:#FEF3C7
-    classDef lan fill:#0B1F2A,stroke:#2DD4BF,color:#CCFBF1
-    classDef dmz fill:#1E1B2E,stroke:#818CF8,color:#E0E7FF
-    classDef soc fill:#0C1E35,stroke:#38BDF8,color:#E0F2FE
-    class EXT ext
-    class FW fw
-    class LAN lan
-    class DMZ dmz
-    class SOC soc
-```
-
-- **Wazuh Tier-3 Stack:** [`local_rules.xml`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/docs/wazuh-detection-engineering/local_rules.xml) (`100110`–`100128`) · [`ashford-grove-soc-dashboard.ndjson`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/docs/wazuh-detection-engineering/ashford-grove-soc-dashboard.ndjson)
-- **Endpoint Forensics (PS1):** [`Investigate-TempExec.ps1`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-014-executable-from-temp/tools/Investigate-TempExec.ps1) · [`Investigate-EncodedPS.ps1`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-013-encoded-powershell/tools/Investigate-EncodedPS.ps1) · [`Investigate-OfficeSpawn.ps1`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-012-office-spawns-powershell/tools/Investigate-OfficeSpawn.ps1)
-- **Phishing Forensics (Py/PS1):** [`agc010_eml_triage.py`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/01-phishing/AGC-010-user-reported-triage/tools/agc010_eml_triage.py) · [`Verify-ZeroClick.ps1`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/01-phishing/AGC-010-user-reported-triage/tools/Verify-ZeroClick.ps1)
-
-</details>
-
----
-
 ## 🎓 Skills &amp; Certifications
 
 <p align="center">
