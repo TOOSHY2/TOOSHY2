@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """
-TOOSHY2 Live GitHub SOC Telemetry Dashboard & Banner Sync Generator
-Queries the GitHub REST API for TOOSHY2/Ashford-Grove-SOC, parses live
-Phase-2 progress, category completion (01-Phishing, 02-Execution, etc.),
-screenshot counts, and ATT&CK pairs directly from Ashford-Grove-SOC/README.md,
-computes a live 14-day commit histogram, and renders:
-  1. assets/live-telemetry-panel.svg (Live Command Center)
-  2. Syncs the live status ticker inside assets/profile-banner.svg
+TOOSHY2 Live GitHub SOC Telemetry & Contribution Pulse Generator
+Queries the GitHub API for TOOSHY2 & TOOSHY2/Ashford-Grove-SOC and renders:
+  1. assets/live-telemetry-panel.svg   (Live Flagship Command Center)
+  2. assets/contribution-pulse.svg     (Executive Dark-Teal Contribution Matrix & Pulse — No Snake)
+  3. Syncs the live proof counter inside assets/profile-banner.svg
 """
 
 import base64
@@ -22,6 +20,7 @@ OWNER = "TOOSHY2"
 FLAGSHIP = "Ashford-Grove-SOC"
 ROOT = Path(__file__).resolve().parent.parent
 OUT_SVG = ROOT / "assets" / "live-telemetry-panel.svg"
+PULSE_SVG = ROOT / "assets" / "contribution-pulse.svg"
 BANNER_SVG = ROOT / "assets" / "profile-banner.svg"
 
 
@@ -38,24 +37,44 @@ def gh_get(url: str) -> dict | list:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def gh_graphql(query: str, variables: dict) -> dict | None:
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not token:
+        return None
+    body = json.dumps({"query": query, "variables": variables}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=body,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "TOOSHY2-Live-SOC-Profile",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+
+
 def compute_active_track(phase2_done: int) -> tuple[str, str, str]:
-    """Return (track_title, track_status, accent_hex) for the right-side active pill."""
     if phase2_done <= 10:
         return ("02 · EXECUTION", "NEXT UP (AGC-011)", "#38BDF8")
     if phase2_done < 18:
-        done_in_cat = phase2_done - 10
-        return ("02 · EXECUTION", f"{done_in_cat} / 8 LIVE (ACTIVE)", "#38BDF8")
+        return ("02 · EXECUTION", f"{phase2_done - 10} / 8 LIVE (ACTIVE)", "#38BDF8")
     if phase2_done == 18:
         return ("02 · EXECUTION", "8 / 8 (100% DONE)", "#10B981")
     if phase2_done <= 24:
-        done_in_cat = phase2_done - 18
-        return ("03 · PERSISTENCE", f"{done_in_cat} / 6 LIVE (ACTIVE)", "#38BDF8")
+        return ("03 · PERSISTENCE", f"{phase2_done - 18} / 6 LIVE (ACTIVE)", "#38BDF8")
     return ("PHASE 2 TRACK", f"{phase2_done} / 100 LIVE", "#38BDF8")
 
 
 def fetch_metrics() -> dict:
     repo = gh_get(f"https://api.github.com/repos/{OWNER}/{FLAGSHIP}")
     commits = gh_get(f"https://api.github.com/repos/{OWNER}/{FLAGSHIP}/commits?per_page=100")
+    profile_commits = gh_get(f"https://api.github.com/repos/{OWNER}/{OWNER}/commits?per_page=100")
     readme_obj = gh_get(f"https://api.github.com/repos/{OWNER}/{FLAGSHIP}/readme")
     readme_text = base64.b64decode(readme_obj["content"]).decode("utf-8", errors="ignore")
 
@@ -76,16 +95,62 @@ def fetch_metrics() -> dict:
     latest_short_date = latest_date.replace("T", " ").replace("Z", " UTC")[:19] if latest_date else "Live"
 
     today = datetime.datetime.now(datetime.timezone.utc).date()
-    day_counts = {today - datetime.timedelta(days=i): 0 for i in range(13, -1, -1)}
+
+    # 14-day series for flagship Command Center
+    day_counts_14 = {today - datetime.timedelta(days=i): 0 for i in range(13, -1, -1)}
     for c in commits:
         d_str = c.get("commit", {}).get("committer", {}).get("date", "")
         if len(d_str) >= 10:
             d = datetime.date.fromisoformat(d_str[:10])
-            if d in day_counts:
-                day_counts[d] += 1
+            if d in day_counts_14:
+                day_counts_14[d] += 1
+    series = [day_counts_14[today - datetime.timedelta(days=i)] for i in range(13, -1, -1)]
 
-    series = [day_counts[today - datetime.timedelta(days=i)] for i in range(13, -1, -1)]
-    total_recent_commits = sum(series)
+    # 20-week (140-day) contribution matrix (prefers GraphQL when token available, else REST fallback)
+    grid_days = 140  # 20 columns x 7 rows
+    cal_map: dict[datetime.date, int] = {today - datetime.timedelta(days=i): 0 for i in range(grid_days - 1, -1, -1)}
+    total_contributions = 0
+
+    gql_res = gh_graphql(
+        """
+        query($login: String!) {
+          user(login: $login) {
+            contributionsCollection {
+              contributionCalendar {
+                totalContributions
+                weeks {
+                  contributionDays { date contributionCount }
+                }
+              }
+            }
+          }
+        }
+        """,
+        {"login": OWNER},
+    )
+    if gql_res and gql_res.get("data", {}).get("user"):
+        cal = gql_res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        total_contributions = cal.get("totalContributions", 0)
+        for w in cal.get("weeks", []):
+            for day in w.get("contributionDays", []):
+                d = datetime.date.fromisoformat(day["date"])
+                if d in cal_map:
+                    cal_map[d] = day["contributionCount"]
+    else:
+        # REST fallback: aggregate flagship + profile commits
+        for c in list(commits) + list(profile_commits):
+            d_str = c.get("commit", {}).get("committer", {}).get("date", "")
+            if len(d_str) >= 10:
+                d = datetime.date.fromisoformat(d_str[:10])
+                if d in cal_map:
+                    cal_map[d] += 1
+        total_contributions = max(sum(cal_map.values()), len(commits) + len(profile_commits))
+
+    active_days_140 = sum(1 for v in cal_map.values() if v > 0)
+    peak_day_commits = max(cal_map.values()) if cal_map else 0
+    recent_30d = sum(cal_map.get(today - datetime.timedelta(days=i), 0) for i in range(30))
+    cal_series = [cal_map[today - datetime.timedelta(days=i)] for i in range(grid_days - 1, -1, -1)]
+
     track_title, track_status, track_color = compute_active_track(phase2_done)
 
     return {
@@ -101,12 +166,17 @@ def fetch_metrics() -> dict:
         "latest_msg": latest_msg,
         "latest_date": latest_short_date,
         "series": series,
-        "recent_14d": total_recent_commits,
+        "recent_14d": sum(series),
+        "total_contributions": total_contributions,
+        "recent_30d": recent_30d,
+        "active_days_140": active_days_140,
+        "peak_day_commits": peak_day_commits,
+        "cal_series": cal_series,
         "synced_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     }
 
 
-def build_svg(m: dict) -> str:
+def build_telemetry_svg(m: dict) -> str:
     bar_w = 540
     fill_w = max(18, int(bar_w * (m["phase2_done"] / 100.0)))
 
@@ -114,9 +184,7 @@ def build_svg(m: dict) -> str:
     col_step = 38
     max_val = max(max(m["series"]), 1)
 
-    bars_svg = []
-    poly_pts = []
-    dots_svg = []
+    bars_svg, poly_pts, dots_svg = [], [], []
     for idx, val in enumerate(m["series"]):
         cx = chart_x0 + idx * col_step + 12
         bh = max(4, int((val / max_val) * chart_h)) if val > 0 else 4
@@ -164,7 +232,6 @@ def build_svg(m: dict) -> str:
     </style>
   </defs>
 
-  <!-- Left Card: Live Flagship Repo Telemetry -->
   <rect x="0" y="0" width="588" height="284" rx="14" fill="url(#bg)" stroke="#1E3A5F" stroke-width="1.3"/>
   <circle class="live-blink" cx="26" cy="30" r="4.5" fill="#10B981"/>
   <text x="40" y="34" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#5EEAD4" letter-spacing="1.5">LIVE REPOSITORY TELEMETRY · FLAGSHIP</text>
@@ -174,7 +241,6 @@ def build_svg(m: dict) -> str:
   <text x="24" y="72" font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-size="22" font-weight="800" fill="#F8FAFC">TOOSHY2 / Ashford-Grove-SOC</text>
   <text x="24" y="94" font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-size="12.5" fill="#94A3B8">100 ATT&amp;CK Scenarios · 10-VM Segmented Lab · Custom Wazuh Tier-3 SIEM</text>
 
-  <!-- 4 Mini Metric Boxes -->
   <g transform="translate(24, 110)" font-family="'Segoe UI', -apple-system, Roboto, sans-serif">
     <rect x="0" y="0" width="126" height="52" rx="8" fill="#0D1B30" stroke="#1E3A5F"/>
     <text x="14" y="24" font-size="17" font-weight="800" fill="#2DD4BF">{m["attack_pairs"]} Pairs</text>
@@ -193,35 +259,29 @@ def build_svg(m: dict) -> str:
     <text x="428" y="42" font-size="10.5" fill="#94A3B8">Stars &amp; Forks</text>
   </g>
 
-  <!-- Live Phase 2 Progress Bar -->
   <text x="24" y="190" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#CBD5E1">PHASE 2 PURPLE TEAM PROGRESS (LIVE)</text>
   <text x="564" y="190" text-anchor="end" font-family="'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#2DD4BF">{m["phase2_done"]} / 100 ({m["phase2_done"]}%)</text>
   <rect x="24" y="199" width="{bar_w}" height="11" rx="5.5" fill="#152238"/>
   <rect x="24" y="199" width="{fill_w}" height="11" rx="5.5" fill="url(#progGrad)"/>
 
-  <!-- Latest Commit Ticker -->
   <rect x="24" y="226" width="540" height="42" rx="8" fill="#081220" stroke="#16324F"/>
   <text x="36" y="243" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#38BDF8">LATEST COMMIT · {safe_date}</text>
   <text x="36" y="259" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#E2E8F0">{safe_msg}</text>
 
-  <!-- Right Card: Live 14-Day Commit Activity Chart -->
   <rect x="612" y="0" width="588" height="284" rx="14" fill="url(#bg)" stroke="#1E3A5F" stroke-width="1.3"/>
   <text x="636" y="34" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#38BDF8" letter-spacing="1.5">LIVE 14-DAY COMMIT TELEMETRY (API)</text>
   <text x="1176" y="34" text-anchor="end" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#2DD4BF">{m["recent_14d"]} commits / 14d</text>
   <line x1="636" y1="46" x2="1176" y2="46" stroke="#1E293B" stroke-width="1"/>
 
-  <!-- Subtle Horizontal Gridlines -->
   <line x1="640" y1="128" x2="1168" y2="128" stroke="#16243A" stroke-width="1" stroke-dasharray="3 4"/>
   <line x1="640" y1="170" x2="1168" y2="170" stroke="#16243A" stroke-width="1" stroke-dasharray="3 4"/>
   <line x1="640" y1="212" x2="1168" y2="212" stroke="#1E3A5F" stroke-width="1.2"/>
 
-  <!-- Chart Bars, Area & Line -->
   <polygon points="{area_pts}" fill="url(#areaGrad)"/>
   {"".join(bars_svg)}
   <polyline points="{line_pts}" fill="none" stroke="#2DD4BF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
   {"".join(dots_svg)}
 
-  <!-- Category Track Status Pills above chart -->
   <g transform="translate(636, 62)" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5">
     <rect x="0" y="0" width="172" height="36" rx="7" fill="#0A2825" stroke="#10B981" stroke-opacity="0.65"/>
     <text x="12" y="15" fill="#6EE7B7" font-weight="700">01 · PHISHING</text>
@@ -236,13 +296,118 @@ def build_svg(m: dict) -> str:
     <text x="380" y="29" fill="#CBD5E1">100 / 100 VERIFIED</text>
   </g>
 
-  <!-- Sync Footer -->
   <text x="640" y="238" font-family="'Cascadia Code', Consolas, monospace" font-size="10" fill="#64748B">T-13d</text>
   <text x="904" y="238" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="10" fill="#64748B">T-7d</text>
   <text x="1166" y="238" text-anchor="end" font-family="'Cascadia Code', Consolas, monospace" font-size="10" fill="#5EEAD4">TODAY</text>
 
   <text x="636" y="266" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#64748B">SOURCE: api.github.com/repos/TOOSHY2/Ashford-Grove-SOC</text>
   <text x="1176" y="266" text-anchor="end" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#5EEAD4">LAST SYNCED: {safe_sync}</text>
+</svg>
+'''
+
+
+def build_pulse_svg(m: dict) -> str:
+    """Render an executive, dark-teal Contribution Pulse & 20-Week Activity Heatmap SVG."""
+    cells_svg = []
+    # 20 weeks x 7 days -> clean compact matrix on the right side (x=660..1160, y=58..160)
+    cell_size = 12
+    gap = 4
+    start_x = 842
+    start_y = 62
+    for idx, cnt in enumerate(m["cal_series"]):
+        col = idx // 7
+        row = idx % 7
+        x = start_x + col * (cell_size + gap)
+        y = start_y + row * (cell_size + gap)
+        if cnt == 0:
+            fill, op = "#122138", "0.85"
+        elif cnt <= 2:
+            fill, op = "#0F766E", "0.95"
+        elif cnt <= 5:
+            fill, op = "#14B8A6", "1"
+        elif cnt <= 10:
+            fill, op = "#2DD4BF", "1"
+        else:
+            fill, op = "#38BDF8", "1"
+        cells_svg.append(f'<rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="3" fill="{fill}" fill-opacity="{op}"/>')
+
+    safe_sync = html.escape(m["synced_utc"])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 205" width="1200" height="205" role="img" aria-labelledby="title desc">
+  <title id="title">TOOSHY2 Engineering Pulse &amp; Live Contribution Matrix</title>
+  <desc id="desc">Live GitHub contribution metrics and 20-week activity heatmap for Ali Hayder Fawzi (TOOSHY2): {m["total_contributions"]} contributions, {m["recent_30d"]} in last 30 days, {m["active_days_140"]} active days.</desc>
+  <defs>
+    <linearGradient id="pBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050B16"/>
+      <stop offset="100%" stop-color="#0B1628"/>
+    </linearGradient>
+    <linearGradient id="pAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <style>
+      @keyframes glowDot {{
+        0%, 100% {{ opacity: 1; }}
+        50% {{ opacity: 0.35; }}
+      }}
+      .p-blink {{ animation: glowDot 2s ease-in-out infinite; }}
+    </style>
+  </defs>
+
+  <!-- Unified Executive Card -->
+  <rect x="0" y="0" width="1200" height="205" rx="14" fill="url(#pBg)" stroke="#1E3A5F" stroke-width="1.3"/>
+  <rect x="0" y="0" width="1200" height="3.5" rx="2" fill="url(#pAccent)"/>
+
+  <!-- Header -->
+  <circle class="p-blink" cx="28" cy="30" r="4.5" fill="#2DD4BF"/>
+  <text x="42" y="34" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#5EEAD4" letter-spacing="1.6">GITHUB ENGINEERING PULSE · CONTINUOUS DELIVERY</text>
+  <text x="1172" y="34" text-anchor="end" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#64748B">LIVE MATRIX (20 WEEKS) · SYNCED {safe_sync}</text>
+  <line x1="24" y1="46" x2="1176" y2="46" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Left 4 Crisp Metric Cards -->
+  <g transform="translate(24, 62)" font-family="'Segoe UI', -apple-system, Roboto, sans-serif">
+    <rect x="0" y="0" width="184" height="114" rx="10" fill="#0B182B" stroke="#18304D"/>
+    <rect x="0" y="0" width="4" height="114" rx="2" fill="#2DD4BF"/>
+    <text x="20" y="30" font-family="'Cascadia Code', monospace" font-size="10.5" fill="#94A3B8" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
+    <text x="20" y="72" font-size="34" font-weight="800" fill="#2DD4BF">{m["total_contributions"]}</text>
+    <text x="20" y="96" font-size="11" fill="#64748B">Nov 2025 – Present</text>
+
+    <rect x="198" y="0" width="184" height="114" rx="10" fill="#0B182B" stroke="#18304D"/>
+    <rect x="198" y="0" width="4" height="114" rx="2" fill="#38BDF8"/>
+    <text x="218" y="30" font-family="'Cascadia Code', monospace" font-size="10.5" fill="#94A3B8" letter-spacing="1">LAST 30 DAYS</text>
+    <text x="218" y="72" font-size="34" font-weight="800" fill="#38BDF8">{m["recent_30d"]}</text>
+    <text x="218" y="96" font-size="11" fill="#64748B">Active Lab Pushes</text>
+
+    <rect x="396" y="0" width="184" height="114" rx="10" fill="#0B182B" stroke="#18304D"/>
+    <rect x="396" y="0" width="4" height="114" rx="2" fill="#10B981"/>
+    <text x="416" y="30" font-family="'Cascadia Code', monospace" font-size="10.5" fill="#94A3B8" letter-spacing="1">PEAK DAY VELOCITY</text>
+    <text x="416" y="72" font-size="34" font-weight="800" fill="#34D399">{m["peak_day_commits"]}</text>
+    <text x="416" y="96" font-size="11" fill="#64748B">Commits / Single Day</text>
+
+    <rect x="594" y="0" width="184" height="114" rx="10" fill="#0B182B" stroke="#18304D"/>
+    <rect x="594" y="0" width="4" height="114" rx="2" fill="#F59E0B"/>
+    <text x="614" y="30" font-family="'Cascadia Code', monospace" font-size="10.5" fill="#94A3B8" letter-spacing="1">PHASE-2 EVIDENCE</text>
+    <text x="614" y="72" font-size="34" font-weight="800" fill="#FBBF24">{m["live_shots"]}</text>
+    <text x="614" y="96" font-size="11" fill="#64748B">Verified Live Captures</text>
+  </g>
+
+  <!-- Vertical Divider -->
+  <line x1="822" y1="62" x2="822" y2="176" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Right: 20-Week Glowing Cyber-Teal Heatmap -->
+  {"".join(cells_svg)}
+
+  <!-- Heatmap Legend -->
+  <g transform="translate(842, 180)" font-family="'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#64748B">
+    <text x="0" y="9">20-WEEK TELEMETRY HEATMAP</text>
+    <text x="206" y="9">Less</text>
+    <rect x="236" y="1" width="10" height="10" rx="2" fill="#122138"/>
+    <rect x="250" y="1" width="10" height="10" rx="2" fill="#0F766E"/>
+    <rect x="264" y="1" width="10" height="10" rx="2" fill="#14B8A6"/>
+    <rect x="278" y="1" width="10" height="10" rx="2" fill="#2DD4BF"/>
+    <rect x="292" y="1" width="10" height="10" rx="2" fill="#38BDF8"/>
+    <text x="308" y="9">More</text>
+  </g>
 </svg>
 '''
 
@@ -265,9 +430,10 @@ def sync_banner(m: dict) -> None:
 def main() -> int:
     metrics = fetch_metrics()
     OUT_SVG.parent.mkdir(parents=True, exist_ok=True)
-    OUT_SVG.write_text(build_svg(metrics), encoding="utf-8")
+    OUT_SVG.write_text(build_telemetry_svg(metrics), encoding="utf-8")
+    PULSE_SVG.write_text(build_pulse_svg(metrics), encoding="utf-8")
     sync_banner(metrics)
-    print(f"[+] Updated {OUT_SVG} & banner ({metrics['phase2_done']}/100, {metrics['live_shots']} PNGs, {metrics['track_title']}={metrics['track_status']})")
+    print(f"[+] Updated telemetry, pulse & banner ({metrics['phase2_done']}/100, {metrics['live_shots']} PNGs, {metrics['total_contributions']} contribs)")
     return 0
 
 
