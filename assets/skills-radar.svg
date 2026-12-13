@@ -52,7 +52,7 @@
     <rect class="bar" x="24" y="85" width="513" height="8" rx="4" fill="url(#barTeal)"/>
 
     <!-- Row 2 -->
-    <text x="24" y="124" font-size="13.5" font-weight="600" fill="#F1F5F9">SIEM Engineering (Splunk SPL / CIM · Wazuh · Sysmon)</text>
+    <text x="24" y="124" font-size="13.5" font-weight="600" fill="#F1F5F9">SIEM &amp; Detection Engineering (Wazuh · Splunk SPL · Sigma · KQL)</text>
     <text x="564" y="124" text-anchor="end" font-family="'Cascadia Code', monospace" font-size="12" fill="#38BDF8">92%</text>
     <rect x="24" y="133" width="540" height="8" rx="4" fill="#152238"/>
     <rect class="bar" x="24" y="133" width="497" height="8" rx="4" fill="url(#barCyan)"/>
@@ -95,7 +95,7 @@
     <rect class="bar" x="636" y="181" width="443" height="8" rx="4" fill="url(#barCyan)"/>
 
     <!-- Row 4 -->
-    <text x="636" y="220" font-size="13.5" font-weight="600" fill="#F1F5F9">Malware Static/Dynamic Analysis (Hashing · Sandbox · ANY.RUN)</text>
+    <text x="636" y="220" font-size="13.5" font-weight="600" fill="#F1F5F9">Lab Virtualization &amp; Forensics (VirtualBox · Sysmon · MotW · ASR)</text>
     <text x="1176" y="220" text-anchor="end" font-family="'Cascadia Code', monospace" font-size="12" fill="#34D399">84%</text>
     <rect x="636" y="229" width="540" height="8" rx="4" fill="#152238"/>
     <rect class="bar" x="636" y="229" width="454" height="8" rx="4" fill="url(#barEmerald)"/>

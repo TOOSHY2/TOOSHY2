@@ -4,20 +4,22 @@
 
 <p align="center">
   <a href="https://github.com/TOOSHY2/Ashford-Grove-SOC">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16.5&duration=3000&pause=1100&color=2DD4BF&center=true&vCenter=true&width=900&lines=SOC+Analyst+%26+Detection+Engineer+%7C+Wazuh+%C2%B7+Splunk+%C2%B7+Sysmon+%C2%B7+OPNsense+%C2%B7+Zeek;Creator+of+Ashford-Grove-SOC+%E2%80%94+100+MITRE+ATT%26CK+Detection+Scenarios;eJPT+%C2%B7+ICCA+%C2%B7+Splunk+Search+Expert+%26+Knowledge+Manager+%C2%B7+LetsDefend+SOC;Top+1%25+TryHackMe+(280%2B+Labs)+%C2%B7+%235+LetsDefend+Iraq+%C2%B7+B.Sc.+Cybersecurity+Eng." alt="Live Typing Console" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=3000&pause=1100&color=2DD4BF&center=true&vCenter=true&width=920&lines=SOC+Analyst+%26+Detection+Engineer+%7C+Wazuh+%C2%B7+Splunk+%C2%B7+Sigma+%C2%B7+Sysmon+%C2%B7+OPNsense;Creator+of+Ashford-Grove-SOC+%E2%80%94+100+MITRE+ATT%26CK+Cases+%C2%B7+10-VM+On-Prem+Lab;eJPT+%C2%B7+ICCA+%C2%B7+Splunk+Search+Expert+%26+KM+%C2%B7+LetsDefend+SOC+%C2%B7+Google+Cybersecurity;Top+1%25+TryHackMe+(280%2B+Labs)+%C2%B7+%235+LetsDefend+Iraq+%C2%B7+B.Sc.+Cybersecurity+Eng." alt="Live Typing Console" />
   </a>
 </p>
 
 <p align="center">
   <a href="mailto:tooshyhayder2005@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-tooshyhayder2005%40gmail.com-0F766E?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0B1324"></a>
   <a href="https://github.com/TOOSHY2/Ashford-Grove-SOC"><img alt="Ashford-Grove-SOC" src="https://img.shields.io/badge/Flagship-Ashford--Grove--SOC-0284C7?style=for-the-badge&logo=github&logoColor=white&labelColor=0B1324"></a>
+  <a href="https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/VMS/README.md"><img alt="10-VM Lab Blueprint" src="https://img.shields.io/badge/Lab%20Infra-10%20VMs%20%C2%B7%2064GB%20Host-7C3AED?style=for-the-badge&logo=virtualbox&logoColor=white&labelColor=0B1324"></a>
   <img alt="TryHackMe" src="https://img.shields.io/badge/TryHackMe-Top%201%25%20%C2%B7%20280%2B%20Labs-059669?style=for-the-badge&logo=tryhackme&logoColor=white&labelColor=0B1324">
   <img alt="LetsDefend" src="https://img.shields.io/badge/LetsDefend-%235%20in%20Iraq-D97706?style=for-the-badge&labelColor=0B1324">
   <img alt="Profile Views" src="https://komarev.com/ghpvc/?username=TOOSHY2&label=LIVE%20VIEWS&color=0F766E&style=for-the-badge">
 </p>
 
 <p align="center">
-  <a href="#-live-soc-command-center"><kbd>&nbsp;📡 Live Command Center&nbsp;</kbd></a>&nbsp;
+  <a href="#-live-soc-command-center"><kbd>&nbsp;📡 Command Center&nbsp;</kbd></a>&nbsp;
+  <a href="#-infrastructure--detection-engineering"><kbd>&nbsp;🖥️ 10-VM Lab &amp; SIEM&nbsp;</kbd></a>&nbsp;
   <a href="#-interactive-case-explorer--ashford-grove-soc"><kbd>&nbsp;🛡️ Case Explorer&nbsp;</kbd></a>&nbsp;
   <a href="#-skills-certifications--interactive-toolkit"><kbd>&nbsp;🎓 Skills &amp; Certs&nbsp;</kbd></a>&nbsp;
   <a href="#-live-streak--contribution-pulse"><kbd>&nbsp;⚡ Live Activity&nbsp;</kbd></a>
@@ -27,7 +29,7 @@
 
 ## 🧠 Core Focus & Security Philosophy
 
-I am **Ali Hayder Fawzi**, a **Cybersecurity Engineering** undergraduate at **Ashur University (Baghdad)** and a **purple-minded SOC Analyst & Detection Engineer**. I bridge offensive realism (**eJPT**) with multi-cloud defense (**ICCA**) and hands-on SIEM engineering (**Splunk Search Expert & Knowledge Manager**, **Wazuh**, **Sysmon**, **OPNsense**, **Security Onion**) so every alert ends in verified evidence, not guesswork.
+I am **Ali Hayder Fawzi**, a **Cybersecurity Engineering** undergraduate at **Ashur University (Baghdad)** and a **purple-minded SOC Analyst & Detection Engineer**. I pair offensive realism (**eJPT**) with multi-cloud security (**ICCA**) and hands-on SIEM engineering (**Wazuh**, **Splunk SPL/CIM**, **Sigma**, **Sentinel KQL**, **Sysmon**, **OPNsense**, **Security Onion**) inside an isolated **10-VM on-premises enterprise lab** — turning raw telemetry into verified verdicts, automated containment, and closed prevention gaps.
 
 <table>
 <tr>
@@ -37,20 +39,20 @@ I am **Ali Hayder Fawzi**, a **Cybersecurity Engineering** undergraduate at **As
 
 ### Alert Triage & IR
 
-Full-lifecycle L1/L2 triage, Windows Event Log & Sysmon correlation, phishing forensics, false-positive disproving, and Tier-2 escalation handovers.
+Full-lifecycle L1/L2 triage, Sysmon `EID 1/3/11/13/22` &amp; OPNsense 5-tuple correlation, false-positive disproving, SHA-256 quarantine, and Tier-2 escalation handovers.
 
 ---
 
-<sub><b>Proof:</b> 100 evidenced cases + custom offline EML &amp; Zero-Click tools.</sub>
+<sub><b>Proof:</b> 100 evidenced cases · 130+ live forensic captures.</sub>
 
 </td>
 <td width="33.3%" valign="top">
 
 <img alt="02 Detection Engineering" src="https://img.shields.io/badge/02-DETECTION%20ENGINEERING-0284C7?style=flat-square&labelColor=0B1324">
 
-### SIEM & Rule Authoring
+### Multi-SIEM Rules &amp; Hardening
 
-Splunk SPL, CIM &amp; knowledge objects, Wazuh detection rules, OPNsense flow triangulation, and MITRE ATT&amp;CK v16 heatmap engineering.
+Custom Wazuh XML rules (`100110`–`100128`), portable Sigma YAML, Splunk SPL, Sentinel KQL, evasion bypass testing (`-enco`, `T1036.003/005`), and live ASR / AppLocker gap audits.
 
 ---
 
@@ -59,11 +61,11 @@ Splunk SPL, CIM &amp; knowledge objects, Wazuh detection rules, OPNsense flow tr
 </td>
 <td width="33.3%" valign="top">
 
-<img alt="03 Purple Mindset" src="https://img.shields.io/badge/03-PURPLE%20MINDSET-D97706?style=flat-square&labelColor=0B1324">
+<img alt="03 Purple Team &amp; Lab Infra" src="https://img.shields.io/badge/03-PURPLE%20TEAM%20%26%20INFRA-D97706?style=flat-square&labelColor=0B1324">
 
-### Adversary Emulation
+### Adversary Emulation &amp; Lab Ops
 
-eJPT-backed command of enumeration, web exploitation, OAuth consent abuse, credential harvesting, pivoting, and privilege escalation.
+eJPT-backed Red+Blue execution from isolated Kali (`EXT-ATTACKER-SIM`) across a 4-zone, 10-VM VirtualBox cluster (`Ryzen 7 9700X · 64 GB RAM · 18 Snapshots`).
 
 ---
 
@@ -77,7 +79,7 @@ eJPT-backed command of enumeration, web exploitation, OAuth consent abuse, crede
 
 ## 📡 Live SOC Command Center
 
-> **Auto-synchronized every 6 hours via GitHub Actions** directly from [`api.github.com/repos/TOOSHY2/Ashford-Grove-SOC`](https://github.com/TOOSHY2/Ashford-Grove-SOC) — click the dashboard below to enter the flagship portfolio.
+> **Auto-synchronized every 6 hours via GitHub Actions** directly from [`api.github.com/repos/TOOSHY2/Ashford-Grove-SOC`](https://github.com/TOOSHY2/Ashford-Grove-SOC) — click the live panel below to enter the flagship portfolio.
 
 <p align="center">
   <a href="https://github.com/TOOSHY2/Ashford-Grove-SOC">
@@ -94,19 +96,38 @@ eJPT-backed command of enumeration, web exploitation, OAuth consent abuse, crede
 
 ---
 
+## 🖥️ Infrastructure &amp; Detection Engineering
+
+<p align="center">
+  <a href="https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/VMS/README.md">
+    <img src="assets/lab-hardware-hud.svg" alt="10-VM VirtualBox Lab Hardware Allocation &amp; Wazuh Tier-3 Detection Stack" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/VMS/README.md"><kbd>&nbsp;🖥️ Inspect 10-VM Hardware &amp; ISO Blueprint (VMS/) ↗&nbsp;</kbd></a>&nbsp;&nbsp;
+  <a href="https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/docs/05-wazuh-soc-dashboard-and-rules.md"><kbd>&nbsp;📊 Inspect Wazuh Tier-3 Dashboard &amp; Rules Pack ↗&nbsp;</kbd></a>
+</p>
+
+---
+
 ## 🛡️ Interactive Case Explorer — Ashford-Grove-SOC
 
-Click any drawer below to explore live forensic case highlights, the 4-zone lab topology, or custom Blue Team scripts from **[`Ashford-Grove-SOC`](https://github.com/TOOSHY2/Ashford-Grove-SOC)**:
+Click any drawer below to explore flagship Purple Team investigations, the 4-zone VirtualBox topology, or custom Blue Team forensic &amp; containment scripts from **[`Ashford-Grove-SOC`](https://github.com/TOOSHY2/Ashford-Grove-SOC)**:
 
 <details open>
-<summary><b>⚡ Featured Investigations &amp; Blue Team Engineering (Click to Collapse/Expand)</b></summary>
+<summary><b>⚡ Featured Purple Team Investigations (Phishing · Live Execution · Judgment Track)</b></summary>
 
 <br>
 
 | Case ID | Scenario &amp; Engineering Highlight | Verdict / Confidence | Direct Link |
 |:---|:---|:---:|:---|
-| **`AGC-009`** | **OAuth-Consent Phishing (`T1528`)** — MFA bypass, persistent refresh token analysis &amp; Microsoft Graph PowerShell revocation | `True Positive` · **Critical** | [Inspect Case ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/01-phishing/AGC-009-oauth-consent-phish/README.md) |
-| **`AGC-010`** | **User-Reported Phishing Triage (10/10 Finale)** — Custom Python offline EML forensic CLI + PowerShell Sysmon Zero-Click proof &amp; quarantine | `Triage Complete` · **High** | [Inspect Case ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/01-phishing/AGC-010-user-reported-triage/README.md) |
+| **`AGC-014`** | **Executable Launched From Temp (`T1204.002` · `T1105` · `T1036.003`)** — Unsigned C# dropper (`srcport 52743` C2) vs. renamed signed `whoami.exe`, pre-exec Rule `100124` &amp; AppLocker/ASR gap audit | `True Positive` · **Critical** | [Inspect Case ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-014-executable-from-temp/README.md) |
+| **`AGC-013`** | **Encoded PowerShell (`T1059.001` · `T1027.010`)** — Classic `-EncodedCommand`, `-enco` bypass caught by Rule `100123`, fileless `IEX`, live Base64 auto-decoder &amp; EID `4104`/CLM audit | `True Positive` · **Critical** | [Inspect Case ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-013-encoded-powershell/README.md) |
+| **`AGC-012`** | **Office Spawns PowerShell (`T1059.001` · `T1036.005`)** — Hidden Stage-2 pull from Kali, PE `OriginalFileName` masquerade Rule `100122`, and live Defender Office ASR gap proof | `True Positive` · **Critical** | [Inspect Case ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-012-office-spawns-powershell/README.md) |
+| **`AGC-011`** | **Browser / MSHTA Spawns Script (`T1218.005`)** — 3-path HTA validation (Kali remote + disk + fileless VBScript), `0` FP precision control, and renamed MSHTA Rule `100121` | `True Positive` · **Critical** | [Inspect Case ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-011-browser-spawns-script/README.md) |
+| **`AGC-010`** | **User-Reported Phishing Triage (`01-Phishing 10/10`)** — Custom offline Python EML forensic CLI + PowerShell Sysmon Zero-Click verification &amp; SHA-256 quarantine | `Triage Complete` · **High** | [Inspect Case ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/01-phishing/AGC-010-user-reported-triage/README.md) |
+| **`AGC-009`** | **OAuth-Consent Phishing (`T1528`)** — MFA bypass, persistent refresh token analysis &amp; Microsoft Graph PowerShell token revocation | `True Positive` · **Critical** | [Inspect Case ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/01-phishing/AGC-009-oauth-consent-phish/README.md) |
 | **`AGC-077`** | **Full Attack Chain** — End-to-end breach timeline from initial credential harvest to ransomware containment &amp; L1→L2 escalation | `True Positive` · **Critical** | [Inspect Case ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/13-full-attack-chain/AGC-077-full-chain-credential-to-ransomware/README.md) |
 | **`AGC-085`** | **False Positive Triage** — Disproving off-hours service-account alerts using discriminating host &amp; schedule evidence | `False Positive` · **High** | [Inspect Case ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/14-false-positive/AGC-085-offhours-service-account/README.md) |
 | **`AGC-090`** | **Proactive Threat Hunt** — Hypothesis-driven hunt for rare LOLBin parent–child process trees across endpoint telemetry | `Hypothesis Confirmed` | [Inspect Case ↗](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/15-threat-hunting/AGC-090-hunt-lolbin-parent-child/README.md) |
@@ -122,10 +143,10 @@ Click any drawer below to explore live forensic case highlights, the 4-zone lab 
 ```mermaid
 flowchart LR
     subgraph EXT["EXT-SIM-NET · 10.10.40.0/24"]
-        ATK["EXT-ATTACKER-SIM<br/>Kali Linux · .40.10"]
+        ATK["EXT-ATTACKER-SIM<br/>Kali 2026.2 · .40.10"]
     end
 
-    FW["OPNsense-FW<br/>Default-Deny · Logged"]
+    FW["OPNsense-FW 26.7<br/>Default-Deny · 5 NICs"]
 
     subgraph LAN["LAN-NET · 10.10.10.0/24"]
         DC["AD-DC-01 · .10.10"]
@@ -142,7 +163,7 @@ flowchart LR
         SO["SECURITY-ONION-01 · .30.20"]
     end
 
-    ATK <==>|"1 Logged Rule"| FW
+    ATK <==>|"P14-RuleA Logged"| FW
     FW --- LAN
     FW -->|"SSH 22"| DMZ
     FW -. "Telemetry Only" .-> SOC
@@ -162,13 +183,18 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🧰 Custom Blue Team Scripts &amp; Defensive Engineering Artifacts</b></summary>
+<summary><b>🧰 Blue Team Scripts, Detection Packs &amp; Engineering Artifacts</b></summary>
 
 <br>
 
-* 🐍 **[`agc010_eml_triage.py`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/01-phishing/AGC-010-user-reported-triage/tools/agc010_eml_triage.py)** — Zero-dependency Python offline RFC 822 forensic analyzer (SHA-256 chain of custody, SPF/DKIM/DMARC audit, homoglyph lookalike detection, IOC defanging, campaign correlation &amp; JSON export).
-* ⚡ **[`Verify-ZeroClick.ps1`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/01-phishing/AGC-010-user-reported-triage/tools/Verify-ZeroClick.ps1)** — PowerShell negative-evidence verifier querying Sysmon EID `3`, `22`, and `1` with automated safe quarantine (`C:\SOC-Quarantine\`).
-* 🔄 **[`update_live_dashboard.py`](scripts/update_live_dashboard.py)** — Live GitHub REST API telemetry aggregator rendering this profile's real-time SVG Command Center every 6 hours.
+* 🛡️ **[`local_rules.xml`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/docs/wazuh-detection-engineering/local_rules.xml)** &amp; **[`ashford-grove-soc-dashboard.ndjson`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/docs/wazuh-detection-engineering/ashford-grove-soc-dashboard.ndjson)** — Custom Tier-3 Wazuh rules (`100110`–`100128`) &amp; noise-tuned 9-panel OpenSearch SOC Dashboard *(built with AI Tier-3 engineering assistance under Ali's direction &amp; live testing)*.
+* 🔍 **Execution Forensic &amp; Containment Suite (`PowerShell` + `Sigma` / `SPL` / `KQL`):**
+  * [`Investigate-TempExec.ps1`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-014-executable-from-temp/tools/Investigate-TempExec.ps1) — Authenticode signature, PE `OriginalFileName`, MotW `Zone.Identifier`, EID `11/1/3` &amp; AppLocker/ASR auditor.
+  * [`Investigate-EncodedPS.ps1`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-013-encoded-powershell/tools/Investigate-EncodedPS.ps1) — Automated UTF-16LE Base64 decoder, IOC extractor &amp; Script Block Logging (`EID 4104`) / CLM auditor.
+  * [`Investigate-OfficeSpawn.ps1`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-012-office-spawns-powershell/tools/Investigate-OfficeSpawn.ps1) — `WINWORD ➔ PowerShell` genealogy, `T1036.005` masquerade check &amp; live Office ASR gap audit.
+  * [`Investigate-ProcessTree.ps1`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/02-execution/AGC-011-browser-spawns-script/tools/Investigate-ProcessTree.ps1) — Sysmon grandparent-to-child process lineage reconstructor &amp; JSON timeline exporter.
+* 🐍 **[`agc010_eml_triage.py`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/01-phishing/AGC-010-user-reported-triage/tools/agc010_eml_triage.py)** &amp; **[`Verify-ZeroClick.ps1`](https://github.com/TOOSHY2/Ashford-Grove-SOC/blob/main/scenarios/01-phishing/AGC-010-user-reported-triage/tools/Verify-ZeroClick.ps1)** — Zero-dependency offline RFC 822 phishing forensic CLI + Sysmon Zero-Click proof utility.
+* 🔄 **[`update_live_dashboard.py`](scripts/update_live_dashboard.py)** — Live GitHub REST API telemetry aggregator syncing this profile's Command Center &amp; hero banner every 6 hours.
 
 </details>
 
@@ -203,11 +229,11 @@ flowchart LR
 
 | Category | Tools &amp; Platforms |
 |:---|:---|
-| **SIEM &amp; Endpoint Telemetry** | `Splunk (SPL / CIM)` · `Wazuh SIEM/EDR` · `Sysmon` · `Windows Event Logs` · `VirusTotal` · `ANY.RUN` |
-| **Network &amp; Perimeter** | `OPNsense Firewall` · `Security Onion (Zeek / Suricata)` · `Wireshark` · `PCAP Analysis` · `TCP/IP · DNS · DHCP` |
-| **Offensive (eJPT)** | `Nmap` · `Burp Suite` · `OWASP ZAP` · `Metasploit` · `Gobuster` · `Hydra` · `John the Ripper` · `LinPEAS` |
-| **Cloud &amp; Systems** | `AWS` · `Microsoft Azure` · `GCP` · `Active Directory` · `Kali Linux` · `Ubuntu` · `Windows Server` · `VirtualBox` |
-| **Code &amp; Frameworks** | `Python` · `PowerShell` · `Bash` · `C / C++` · `SQL` · `MITRE ATT&CK v16` · `NIST CSF` · `OWASP Top 10` · `PTES` |
+| **SIEM &amp; Detection Engineering** | `Wazuh SIEM/EDR (XML Rules &amp; Dashboards)` · `Splunk (SPL / CIM)` · `Sigma YAML` · `Microsoft Sentinel KQL` · `Sysmon` |
+| **Endpoint Forensics &amp; Hardening** | `Windows Event Logs` · `Authenticode / PE Metadata` · `Mark-of-the-Web (ADS)` · `Defender ASR` · `AppLocker` · `Script Block 4104` |
+| **Network &amp; Perimeter** | `OPNsense Firewall` · `Security Onion (Zeek / Suricata)` · `Wireshark` · `PCAP Analysis` · `TCP/IP · DNS · HTTP/SMTP` |
+| **Offensive (eJPT)** | `Kali Linux` · `Nmap` · `Burp Suite` · `OWASP ZAP` · `Metasploit` · `Gobuster` · `Hydra` · `John the Ripper` · `LinPEAS` |
+| **Cloud, Virtualization &amp; Code** | `Oracle VirtualBox 7.2` · `Active Directory` · `AWS · Azure · GCP` · `Python` · `PowerShell` · `Bash` · `C / C++` · `MITRE ATT&CK v16` |
 
 </details>
 
